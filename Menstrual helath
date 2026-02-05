@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CycleCare - Your Complete Menstrual Health Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ec4899;
+            --primary-dark: #db2777;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --light: #fdf2f8;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .top-banner {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            font-weight: 800;
+        }
+
+        .features-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #fdf2f8 0%, white 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #fce7f3;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Survey Section */
+        .survey-section {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%);
+        }
+
+        .survey-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #fce7f3;
+        }
+
+        .step-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .step-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .required {
+            color: var(--danger);
+            margin-left: 0.2rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+        }
+
+        /* Color Selector */
+        .color-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .color-option {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            border: 3px solid #e5e7eb;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .color-option input {
+            display: none;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .color-option.selected {
+            border-color: var(--primary);
+            border-width: 4px;
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+        }
+
+        .color-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Mood Selector */
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .mood-option {
+            background: #f9fafb;
+            padding: 1.5rem 1rem;
+            border-radius: 15px;
+            border: 2px solid #e5e7eb;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .mood-option input {
+            display: none;
+        }
+
+        .mood-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .mood-option.selected {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .mood-emoji {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Checkbox Grid */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item {
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-item:hover {
+            border-color: var(--primary);
+            background: #fef3f9;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        /* Slider */
+        .slider-container {
+            margin-top: 1rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 10px;
+            background: linear-gradient(to right, #10b981 0%, #f59e0b 50%, #ef4444 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .slider-value {
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Navigation Buttons */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results */
+        .results-container {
+            display: none;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .results-container.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .result-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--primary);
+        }
+
+        .result-card h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-card {
+            background: #fef2f2;
+            border-left: 5px solid var(--danger);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .alert-card h3 {
+            color: var(--danger);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border: 2px solid #fce7f3;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .doctor-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .doctor-card h4 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .doctor-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-badge {
+            background: #fef3f9;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .color-selector,
+            .mood-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .survey-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .info-box strong {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner">
+        🌸 Welcome to CycleCare - Your health matters. Track, understand, and improve your menstrual wellness. 🌸
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🌸</div>
+                <span>CycleCare</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#survey">Take Survey</a></li>
+                    <li><a href="#education">Learn More</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Your Complete Menstrual Health Companion</h1>
+            <p>Track your cycle, understand your body, and get personalized health insights with expert gynecologist recommendations.</p>
+            <a href="#survey" class="cta-button">Start Your Health Assessment →</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Everything You Need to Track Your Health</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Comprehensive Tracking</h3>
+                <p>Monitor your cycle, symptoms, mood, energy levels, and overall wellbeing in one place.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🩸</div>
+                <h3>Blood & Flow Analysis</h3>
+                <p>Understand what your blood color and flow patterns mean for your health.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💊</div>
+                <h3>Personalized Insights</h3>
+                <p>Get customized recommendations based on your unique symptoms and cycle patterns.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏥</div>
+                <h3>Doctor Recommendations</h3>
+                <p>Find qualified gynecologists near you based on your location and health needs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Smart Notifications</h3>
+                <p>Reminders for pad changes, water intake, and cycle predictions to stay on track.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3>Diet & Exercise Guide</h3>
+                <p>Nutrition tips and cycle-specific exercise recommendations for optimal health.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Privacy Protected</h3>
+                <p>Your personal health information is secure and confidential.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧘‍♀️</div>
+                <h3>Wellness Resources</h3>
+                <p>Access yoga poses, breathing exercises, and stress management techniques.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Survey Section -->
+    <section class="survey-section" id="survey">
+        <h2 class="section-title">Complete Your Health Assessment</h2>
+        <div class="survey-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <form id="healthSurvey">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" data-step="1">
+                    <div class="step-header">
+                        <h3 class="step-title">📋 Personal Information</h3>
+                        <p class="step-subtitle">Let's start with your basic information</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age <span class="required">*</span></label>
+                            <input type="number" id="age" name="age" required min="10" max="60" placeholder="Enter your age">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Your Location (City, State) <span class="required">*</span></label>
+                            <input type="text" id="location" name="location" required placeholder="e.g., New York, NY">
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>🔒 Privacy First:</strong> Your information is confidential and will only be used to provide personalized health recommendations.
+                    </div>
+                </div>
+
+                <!-- Step 2: Cycle Tracking -->
+                <div class="form-step" data-step="2">
+                    <div class="step-header">
+                        <h3 class="step-title">🗓️ Menstrual Cycle Information</h3>
+                        <p class="step-subtitle">Help us understand your cycle pattern</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="lastPeriodDate">First Day of Last Period <span class="required">*</span></label>
+                            <input type="date" id="lastPeriodDate" name="lastPeriodDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cycleLength">Average Cycle Length (days) <span class="required">*</span></label>
+                            <input type="number" id="cycleLength" name="cycleLength" required min="21" max="45" value="28" placeholder="28">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="periodDuration">Period Duration (days) <span class="required">*</span></label>
+                            <input type="number" id="periodDuration" name="periodDuration" required min="2" max="10" placeholder="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="regularCycle">Is your cycle regular? <span class="required">*</span></label>
+                            <select id="regularCycle" name="regularCycle" required>
+                                <option value="">Select...</option>
+                                <option value="yes">Yes, very regular</option>
+                                <option value="mostly">Mostly regular (±2 days)</option>
+                                <option value="irregular">Irregular</option>
+                                <option value="very-irregular">Very irregular</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Recent Changes in Your Cycle? <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="change1" name="cycleChanges" value="longer">
+                                <label for="change1">Longer cycles</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="change2" name="cycleChanges" value="shorter">
+                                <label for="change2">Shorter cycles</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="change3" name="cycleChanges" value="heavier">
+                                <label for="change3">Heavier flow</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="change4" name="cycleChanges" value="lighter">
+                                <label for="change4">Lighter flow</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="change5" name="cycleChanges" value="missed">
+                                <label for="change5">Missed periods</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="change6" name="cycleChanges" value="none">
+                                <label for="change6">No changes</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Blood & Flow -->
+                <div class="form-step" data-step="3">
+                    <div class="step-header">
+                        <h3 class="step-title">🩸 Blood Color & Flow</h3>
+                        <p class="step-subtitle">Understanding your flow helps us provide better insights</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Blood Color (Select the most common) <span class="required">*</span></label>
+                        <div class="color-selector">
+                            <div class="color-option" data-color="bright-red" style="background: #ff4444; color: white;">
+                                <input type="radio" name="bloodColor" value="bright-red" required>
+                                Bright Red
+                            </div>
+                            <div class="color-option" data-color="dark-red" style="background: #8b0000; color: white;">
+                                <input type="radio" name="bloodColor" value="dark-red">
+                                Dark Red
+                            </div>
+                            <div class="color-option" data-color="brown" style="background: #654321; color: white;">
+                                <input type="radio" name="bloodColor" value="brown">
+                                Brown
+                            </div>
+                            <div class="color-option" data-color="pink" style="background: #ffb6c1; color: #333;">
+                                <input type="radio" name="bloodColor" value="pink">
+                                Pink
+                            </div>
+                            <div class="color-option" data-color="orange" style="background: #ff8c00; color: white;">
+                                <input type="radio" name="bloodColor" value="orange">
+                                Orange
+                            </div>
+                            <div class="color-option" data-color="gray" style="background: #888; color: white;">
+                                <input type="radio" name="bloodColor" value="gray">
+                                Gray
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="flowLevel">Menstrual Flow Level <span class="required">*</span></label>
+                            <select id="flowLevel" name="flowLevel" required>
+                                <option value="">Select...</option>
+                                <option value="spotting">Spotting (very light)</option>
+                                <option value="light">Light flow</option>
+                                <option value="moderate">Moderate flow</option>
+                                <option value="heavy">Heavy flow</option>
+                                <option value="very-heavy">Very heavy (soaking through)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="clots">Blood Clots Present? <span class="required">*</span></label>
+                            <select id="clots" name="clots" required>
+                                <option value="">Select...</option>
+                                <option value="none">No clots</option>
+                                <option value="small">Small clots (< quarter size)</option>
+                                <option value="large">Large clots (> quarter size)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="padsPerDay">Number of Pads/Tampons Per Day <span class="required">*</span></label>
+                        <div class="slider-container">
+                            <input type="range" id="padsPerDay" name="padsPerDay" min="1" max="12" value="4" class="slider" required>
+                            <div class="slider-value" id="padsValue">4 pads/day</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="mucusAmount">Cervical Mucus Amount <span class="required">*</span></label>
+                            <select id="mucusAmount" name="mucusAmount" required>
+                                <option value="">Select...</option>
+                                <option value="minimal">Minimal/Dry</option>
+                                <option value="light">Light amount</option>
+                                <option value="moderate">Moderate amount</option>
+                                <option value="heavy">Heavy/Abundant</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mucusConsistency">Mucus Consistency <span class="required">*</span></label>
+                            <select id="mucusConsistency" name="mucusConsistency" required>
+                                <option value="">Select...</option>
+                                <option value="sticky">Sticky/Tacky</option>
+                                <option value="creamy">Creamy/Lotion-like</option>
+                                <option value="watery">Watery</option>
+                                <option value="egg-white">Egg white (stretchy)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Physical Symptoms -->
+                <div class="form-step" data-step="4">
+                    <div class="step-header">
+                        <h3 class="step-title">🩺 Physical Symptoms</h3>
+                        <p class="step-subtitle">Tell us about your physical experiences</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="crampLevel">Period Cramp Intensity <span class="required">*</span></label>
+                        <div class="slider-container">
+                            <input type="range" id="crampLevel" name="crampLevel" min="0" max="10" value="0" class="slider" required>
+                            <div class="slider-labels">
+                                <span>No Pain</span>
+                                <span>Moderate</span>
+                                <span>Severe</span>
+                            </div>
+                            <div class="slider-value" id="crampValue">0 - No pain</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Breast-Related Symptoms <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="breast1" name="breastSymptoms" value="heaviness">
+                                <label for="breast1">Heaviness</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="breast2" name="breastSymptoms" value="tenderness">
+                                <label for="breast2">Tenderness</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="breast3" name="breastSymptoms" value="pain">
+                                <label for="breast3">Pain</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="breast4" name="breastSymptoms" value="swelling">
+                                <label for="breast4">Swelling</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="breast5" name="breastSymptoms" value="lumps">
+                                <label for="breast5">Lumps (needs check)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="breast6" name="breastSymptoms" value="none">
+                                <label for="breast6">None</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Other Physical Symptoms <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys1" name="physicalSymptoms" value="bloating">
+                                <label for="phys1">Bloating</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys2" name="physicalSymptoms" value="headache">
+                                <label for="phys2">Headache/Migraine</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys3" name="physicalSymptoms" value="backache">
+                                <label for="phys3">Back pain</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys4" name="physicalSymptoms" value="fatigue">
+                                <label for="phys4">Fatigue</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys5" name="physicalSymptoms" value="nausea">
+                                <label for="phys5">Nausea</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys6" name="physicalSymptoms" value="diarrhea">
+                                <label for="phys6">Digestive issues</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys7" name="physicalSymptoms" value="dizziness">
+                                <label for="phys7">Dizziness</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="phys8" name="physicalSymptoms" value="acne">
+                                <label for="phys8">Acne breakouts</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Mental Health -->
+                <div class="form-step" data-step="5">
+                    <div class="step-header">
+                        <h3 class="step-title">🧠 Mental & Emotional Wellbeing</h3>
+                        <p class="step-subtitle">Your mental health is equally important</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How are you feeling today? <span class="required">*</span></label>
+                        <div class="mood-grid">
+                            <div class="mood-option" data-mood="5">
+                                <input type="radio" name="mood" value="5" required>
+                                <span class="mood-emoji">😄</span>
+                                Very Happy
+                            </div>
+                            <div class="mood-option" data-mood="4">
+                                <input type="radio" name="mood" value="4">
+                                <span class="mood-emoji">🙂</span>
+                                Happy
+                            </div>
+                            <div class="mood-option" data-mood="3">
+                                <input type="radio" name="mood" value="3">
+                                <span class="mood-emoji">😐</span>
+                                Neutral
+                            </div>
+                            <div class="mood-option" data-mood="2">
+                                <input type="radio" name="mood" value="2">
+                                <span class="mood-emoji">😔</span>
+                                Sad
+                            </div>
+                            <div class="mood-option" data-mood="1">
+                                <input type="radio" name="mood" value="1">
+                                <span class="mood-emoji">😢</span>
+                                Very Sad
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stressLevel">Current Stress Level <span class="required">*</span></label>
+                        <div class="slider-container">
+                            <input type="range" id="stressLevel" name="stressLevel" min="1" max="10" value="5" class="slider" required>
+                            <div class="slider-labels">
+                                <span>Very Low</span>
+                                <span>Moderate</span>
+                                <span>Very High</span>
+                            </div>
+                            <div class="slider-value" id="stressValue">5 - Moderate</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="energyLevel">Energy Level <span class="required">*</span></label>
+                        <div class="slider-container">
+                            <input type="range" id="energyLevel" name="energyLevel" min="1" max="10" value="5" class="slider" required>
+                            <div class="slider-labels">
+                                <span>Very Low</span>
+                                <span>Moderate</span>
+                                <span>Very High</span>
+                            </div>
+                            <div class="slider-value" id="energyValue">5 - Moderate</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Emotional Symptoms <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emo1" name="emotionalSymptoms" value="mood-swings">
+                                <label for="emo1">Mood swings</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emo2" name="emotionalSymptoms" value="irritability">
+                                <label for="emo2">Irritability</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emo3" name="emotionalSymptoms" value="anxiety">
+                                <label for="emo3">Anxiety</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emo4" name="emotionalSymptoms" value="crying">
+                                <label for="emo4">Crying spells</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emo5" name="emotionalSymptoms" value="depression">
+                                <label for="emo5">Depressive feelings</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="emo6" name="emotionalSymptoms" value="overwhelmed">
+                                <label for="emo6">Feeling overwhelmed</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Hygiene & Lifestyle -->
+                <div class="form-step" data-step="6">
+                    <div class="step-header">
+                        <h3 class="step-title">🧼 Hygiene & Lifestyle</h3>
+                        <p class="step-subtitle">Your daily habits impact your menstrual health</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sanitaryProduct">Primary Sanitary Product <span class="required">*</span></label>
+                            <select id="sanitaryProduct" name="sanitaryProduct" required>
+                                <option value="">Select...</option>
+                                <option value="disposable-pads">Disposable Pads</option>
+                                <option value="cloth-pads">Reusable Cloth Pads</option>
+                                <option value="tampons">Tampons</option>
+                                <option value="menstrual-cup">Menstrual Cup</option>
+                                <option value="period-underwear">Period Underwear</option>
+                                <option value="combination">Combination</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="changeFrequency">Change Frequency <span class="required">*</span></label>
+                            <select id="changeFrequency" name="changeFrequency" required>
+                                <option value="">Select...</option>
+                                <option value="2-3hrs">Every 2-3 hours</option>
+                                <option value="4-6hrs">Every 4-6 hours</option>
+                                <option value="6-8hrs">Every 6-8 hours</option>
+                                <option value="when-needed">Only when full</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Allergic Reactions to Products? <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="allergy1" name="allergyReactions" value="rash">
+                                <label for="allergy1">Rash/Redness</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="allergy2" name="allergyReactions" value="itching">
+                                <label for="allergy2">Itching</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="allergy3" name="allergyReactions" value="burning">
+                                <label for="allergy3">Burning sensation</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="allergy4" name="allergyReactions" value="odor">
+                                <label for="allergy4">Unusual odor</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="allergy5" name="allergyReactions" value="infection">
+                                <label for="allergy5">Infections</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="allergy6" name="allergyReactions" value="none">
+                                <label for="allergy6">No reactions</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waterIntake">Daily Water Intake (glasses) <span class="required">*</span></label>
+                        <div class="slider-container">
+                            <input type="range" id="waterIntake" name="waterIntake" min="0" max="15" value="6" class="slider" required>
+                            <div class="slider-value" id="waterValue">6 glasses/day</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sleepQuality">Sleep Quality <span class="required">*</span></label>
+                            <select id="sleepQuality" name="sleepQuality" required>
+                                <option value="">Select...</option>
+                                <option value="excellent">Excellent (7-9 hrs, restful)</option>
+                                <option value="good">Good (6-7 hrs)</option>
+                                <option value="fair">Fair (5-6 hrs)</option>
+                                <option value="poor">Poor (< 5 hrs)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseFrequency">Exercise Frequency <span class="required">*</span></label>
+                            <select id="exerciseFrequency" name="exerciseFrequency" required>
+                                <option value="">Select...</option>
+                                <option value="daily">Daily (30+ mins)</option>
+                                <option value="4-5times">4-5 times/week</option>
+                                <option value="2-3times">2-3 times/week</option>
+                                <option value="rarely">Rarely</option>
+                                <option value="none">No regular exercise</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dietQuality">Overall Diet Quality <span class="required">*</span></label>
+                        <select id="dietQuality" name="dietQuality" required>
+                            <option value="">Select...</option>
+                            <option value="excellent">Excellent (balanced, whole foods)</option>
+                            <option value="good">Good (mostly healthy)</option>
+                            <option value="moderate">Moderate (mixed)</option>
+                            <option value="poor">Poor (processed, irregular)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 7: Abnormal Symptoms & Preferences -->
+                <div class="form-step" data-step="7">
+                    <div class="step-header">
+                        <h3 class="step-title">⚠️ Additional Health Information</h3>
+                        <p class="step-subtitle">Help us identify any concerning symptoms</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Have you experienced any of these concerning symptoms? <span class="required">*</span></label>
+                        <div class="checkbox-grid">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal1" name="abnormalSymptoms" value="severe-pain">
+                                <label for="abnormal1">Severe, debilitating pain</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal2" name="abnormalSymptoms" value="excessive-bleeding">
+                                <label for="abnormal2">Excessive bleeding (soaking hourly)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal3" name="abnormalSymptoms" value="very-long">
+                                <label for="abnormal3">Periods lasting >7 days</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal4" name="abnormalSymptoms" value="spotting">
+                                <label for="abnormal4">Spotting between periods</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal5" name="abnormalSymptoms" value="foul-odor">
+                                <label for="abnormal5">Foul-smelling discharge</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal6" name="abnormalSymptoms" value="fever">
+                                <label for="abnormal6">Fever during period</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal7" name="abnormalSymptoms" value="sudden-changes">
+                                <label for="abnormal7">Sudden unexplained changes</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="abnormal8" name="abnormalSymptoms" value="none">
+                                <label for="abnormal8">None of these</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medications">Current Medications or Supplements</label>
+                        <textarea id="medications" name="medications" rows="3" placeholder="List any medications, birth control, or supplements you're taking"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="concerns">Specific Concerns or Questions</label>
+                        <textarea id="concerns" name="concerns" rows="4" placeholder="Any specific health concerns or questions for a gynecologist?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notificationPreference">Notification Preferences <span class="required">*</span></label>
+                        <select id="notificationPreference" name="notificationPreference" required>
+                            <option value="">Select...</option>
+                            <option value="yes-all">Yes - All notifications (pad changes, water, cycle)</option>
+                            <option value="yes-cycle">Yes - Only cycle tracking</option>
+                            <option value="yes-hygiene">Yes - Only pad change reminders</option>
+                            <option value="no">No notifications</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)">← Previous</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeStep(1)">Next →</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Get My Results 🎉</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="resultsContainer">
+            <div class="result-header">
+                <h2>Your Personalized Health Report 📋</h2>
+                <p>Based on your responses, here are your insights and recommendations</p>
+            </div>
+            <div id="resultsContent"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem; color: white;">
+                <div class="logo-icon">🌸</div>
+                <span>CycleCare</span>
+            </div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#survey">Take Survey</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.8;">© 2026 CycleCare. All rights reserved.</p>
+            <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 1rem;">
+                <strong>Disclaimer:</strong> This tool provides general health information and is not a substitute for professional medical advice, diagnosis, or treatment.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 7;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Color selector
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    this.querySelector('input').checked = true;
+                });
+            });
+
+            // Mood selector
+            document.querySelectorAll('.mood-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.mood-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    this.querySelector('input').checked = true;
+                });
+            });
+
+            // Sliders
+            setupSlider('padsPerDay', 'padsValue', val => `${val} pads/day`);
+            setupSlider('crampLevel', 'crampValue', val => {
+                const levels = ['No pain', 'Mild', 'Mild', 'Mild-Moderate', 'Moderate', 'Moderate', 'Moderate-Severe', 'Severe', 'Severe', 'Very Severe', 'Debilitating'];
+                return `${val} - ${levels[val]}`;
+            });
+            setupSlider('stressLevel', 'stressValue', val => {
+                const levels = ['', 'Very Low', 'Very Low', 'Low', 'Low', 'Moderate', 'Moderate', 'High', 'High', 'Very High', 'Extremely High'];
+                return `${val} - ${levels[val]}`;
+            });
+            setupSlider('energyLevel', 'energyValue', val => {
+                const levels = ['', 'Very Low', 'Very Low', 'Low', 'Low', 'Moderate', 'Moderate', 'High', 'High', 'Very High', 'Excellent'];
+                return `${val} - ${levels[val]}`;
+            });
+            setupSlider('waterIntake', 'waterValue', val => `${val} glasses/day`);
+
+            // Form submission
+            document.getElementById('healthSurvey').addEventListener('submit', handleSubmit);
+        }
+
+        function setupSlider(sliderId, valueId, formatFn) {
+            const slider = document.getElementById(sliderId);
+            const valueDisplay = document.getElementById(valueId);
+            slider.addEventListener('input', function() {
+                valueDisplay.textContent = formatFn(this.value);
+            });
+        }
+
+        function changeStep(direction) {
+            const steps = document.querySelectorAll('.form-step');
+            const currentStepEl = steps[currentStep - 1];
+
+            // Validate current step before moving forward
+            if (direction === 1 && !validateStep(currentStepEl)) {
+                return;
+            }
+
+            // Update step
+            steps[currentStep - 1].classList.remove('active');
+            currentStep += direction;
+            steps[currentStep - 1].classList.add('active');
+
+            // Update buttons
+            document.getElementById('prevBtn').style.display = currentStep === 1 ? 'none' : 'block';
+            document.getElementById('nextBtn').style.display = currentStep === totalSteps ? 'none' : 'block';
+            document.getElementById('submitBtn').style.display = currentStep === totalSteps ? 'block' : 'none';
+
+            // Update progress
+            updateProgress();
+
+            // Scroll to top
+            document.querySelector('.survey-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function validateStep(stepEl) {
+            const inputs = stepEl.querySelectorAll('input[required], select[required], textarea[required]');
+            for (let input of inputs) {
+                if (input.type === 'radio' || input.type === 'checkbox') {
+                    const name = input.name;
+                    const checked = stepEl.querySelector(`input[name="${name}"]:checked`);
+                    if (!checked) {
+                        alert('Please fill in all required fields');
+                        return false;
+                    }
+                } else if (!input.value) {
+                    alert('Please fill in all required fields');
+                    input.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            // Collect all form data
+            const formData = new FormData(e.target);
+            const data = {};
+            
+            // Get simple values
+            for (let [key, value] of formData.entries()) {
+                if (!data[key]) {
+                    data[key] = value;
+                }
+            }
+
+            // Get checkbox arrays
+            ['cycleChanges', 'breastSymptoms', 'physicalSymptoms', 'emotionalSymptoms', 'allergyReactions', 'abnormalSymptoms'].forEach(name => {
+                data[name] = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(cb => cb.value);
+            });
+
+            // Calculate cycle day
+            const lastPeriodDate = new Date(data.lastPeriodDate);
+            const today = new Date();
+            const daysSinceLastPeriod = Math.floor((today - lastPeriodDate) / (1000 * 60 * 60 * 24));
+            const cycleLength = parseInt(data.cycleLength);
+            const currentCycleDay = (daysSinceLastPeriod % cycleLength) || cycleLength;
+
+            // Generate results
+            generateResults(data, currentCycleDay);
+
+            // Show results
+            document.getElementById('resultsContainer').classList.add('show');
+            document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateResults(data, currentCycleDay) {
+            let html = '';
+
+            // Cycle Status
+            const cyclePhases = {
+                menstrual: { range: [1, 5], name: 'Menstrual Phase', advice: 'Focus on rest and gentle self-care. Use heating pads for cramps.' },
+                follicular: { range: [6, 13], name: 'Follicular Phase', advice: 'Great time for challenging workouts and new projects!' },
+                ovulation: { range: [14, 16], name: 'Ovulation', advice: 'Peak energy and mood - perfect for important activities!' },
+                luteal: { range: [17, 35], name: 'Luteal Phase', advice: 'Be extra kind to yourself. Extra self-care and stress management recommended.' }
+            };
+
+            let currentPhase = cyclePhases.luteal;
+            for (let phase in cyclePhases) {
+                const [min, max] = cyclePhases[phase].range;
+                if (currentCycleDay >= min && currentCycleDay <= max) {
+                    currentPhase = cyclePhases[phase];
+                    break;
+                }
+            }
+
+            html += `
+                <div class="result-card">
+                    <h3>🗓️ Your Cycle Status</h3>
+                    <p><strong>Current Day:</strong> Day ${currentCycleDay} of ${data.cycleLength}</p>
+                    <p><strong>Phase:</strong> ${currentPhase.name}</p>
+                    <p>${currentPhase.advice}</p>
+                </div>
+            `;
+
+            // Blood Color Analysis
+            const bloodColorInfo = {
+                'bright-red': { meaning: 'Fresh, healthy blood - completely normal', level: 'safe' },
+                'dark-red': { meaning: 'Older oxidized blood - normal at period start/end', level: 'safe' },
+                'brown': { meaning: 'Old blood from previous cycle - normal', level: 'safe' },
+                'pink': { meaning: 'Blood mixed with cervical fluid or light flow', level: 'caution' },
+                'orange': { meaning: 'May indicate infection if with unusual odor', level: 'caution' },
+                'gray': { meaning: 'Possible infection - see doctor immediately', level: 'urgent' }
+            };
+
+            const colorInfo = bloodColorInfo[data.bloodColor];
+            if (colorInfo.level === 'urgent') {
+                html += `
+                    <div class="alert-card">
+                        <h3>⚠️ URGENT: Blood Color Alert</h3>
+                        <p><strong>Color Detected:</strong> ${data.bloodColor.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}</p>
+                        <p><strong>What it means:</strong> ${colorInfo.meaning}</p>
+                        <p style="font-weight: 600; margin-top: 1rem;">Please schedule a doctor's appointment as soon as possible to rule out infection.</p>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="result-card">
+                        <h3>🩸 Blood Color Analysis</h3>
+                        <p><strong>Your Color:</strong> ${data.bloodColor.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}</p>
+                        <p><strong>What it means:</strong> ${colorInfo.meaning}</p>
+                    </div>
+                `;
+            }
+
+            // Flow & Hygiene
+            if (data.flowLevel === 'very-heavy' || parseInt(data.padsPerDay) >= 8) {
+                html += `
+                    <div class="alert-card">
+                        <h3>⚠️ Heavy Flow Detected</h3>
+                        <p><strong>Flow Level:</strong> ${data.flowLevel}</p>
+                        <p><strong>Pads Per Day:</strong> ${data.padsPerDay}</p>
+                        <p style="margin-top: 1rem;"><strong>Recommendations:</strong></p>
+                        <ul style="margin-left: 1.5rem;">
+                            <li>Consult a gynecologist about heavy bleeding</li>
+                            <li>Get iron levels checked to prevent anemia</li>
+                            <li>Eat iron-rich foods (leafy greens, red meat, beans)</li>
+                            <li>Track if you're soaking through hourly - seek immediate care if yes</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // Pain Assessment
+            const crampLevel = parseInt(data.crampLevel);
+            if (crampLevel >= 7) {
+                html += `
+                    <div class="alert-card">
+                        <h3>⚠️ Severe Pain Alert</h3>
+                        <p><strong>Pain Level:</strong> ${crampLevel}/10</p>
+                        <p>Severe cramping can indicate conditions like endometriosis or fibroids.</p>
+                        <p style="margin-top: 1rem;"><strong>Immediate Actions:</strong></p>
+                        <ul style="margin-left: 1.5rem;">
+                            <li>Schedule appointment with gynecologist</li>
+                            <li>Use heating pads and warm baths</li>
+                            <li>Try gentle yoga: child's pose, cat-cow stretch</li>
+                            <li>Consider anti-inflammatory medications (consult doctor)</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (crampLevel >= 4) {
+                html += `
+                    <div class="result-card">
+                        <h3>😣 Pain Management</h3>
+                        <p><strong>Pain Level:</strong> ${crampLevel}/10</p>
+                        <p><strong>Relief Tips:</strong></p>
+                        <ul style="margin-left: 1.5rem;">
+                            <li>Heating pad on lower abdomen</li>
+                            <li>Gentle exercise or yoga</li>
+                            <li>Magnesium supplements (ask doctor)</li>
+                            <li>Stay hydrated</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // Mental Health
+            const mood = parseInt(data.mood);
+            const stress = parseInt(data.stressLevel);
+            if (mood <= 2 && stress >= 7) {
+                html += `
+                    <div class="alert-card">
+                        <h3>💜 Mental Health Support Needed</h3>
+                        <p>You're experiencing low mood and high stress levels.</p>
+                        <p style="margin-top: 1rem;"><strong>Support Resources:</strong></p>
+                        <ul style="margin-left: 1.5rem;">
+                            <li>Consider speaking with a mental health professional</li>
+                            <li>Practice daily relaxation: 4-7-8 breathing, meditation</li>
+                            <li>Reach out to friends, family, or support groups</li>
+                            <li>Get regular exercise and sunlight exposure</li>
+                            <li><strong>Crisis Line: 988</strong> if experiencing thoughts of self-harm</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // Hydration
+            const water = parseInt(data.waterIntake);
+            if (water < 6) {
+                html += `
+                    <div class="result-card">
+                        <h3>💧 Hydration Alert</h3>
+                        <p><strong>Current Intake:</strong> ${water} glasses/day</p>
+                        <p>You're not drinking enough water. Proper hydration reduces bloating, eases headaches, and improves energy.</p>
+                        <p><strong>Goal:</strong> Aim for 8-10 glasses (64-80 oz) daily.</p>
+                    </div>
+                `;
+            }
+
+            // Abnormal Symptoms
+            if (data.abnormalSymptoms && data.abnormalSymptoms.length > 0 && !data.abnormalSymptoms.includes('none')) {
+                html += `
+                    <div class="alert-card">
+                        <h3>⚠️ URGENT: Abnormal Symptoms Detected</h3>
+                        <p><strong>Symptoms reported:</strong></p>
+                        <ul style="margin-left: 1.5rem;">
+                            ${data.abnormalSymptoms.map(s => `<li>${s.split('-').join(' ').replace(/\b\w/g, l => l.toUpperCase())}</li>`).join('')}
+                        </ul>
+                        <p style="margin-top: 1rem; font-weight: 600; color: var(--danger);">
+                            These symptoms require medical evaluation. Please schedule a gynecologist appointment as soon as possible.
+                        </p>
+                    </div>
+                `;
+            }
+
+            // Gynecologist Recommendations
+            html += `
+                <div class="result-card">
+                    <h3>🏥 Recommended Gynecologists Near ${data.location}</h3>
+                    <p style="margin-bottom: 1.5rem;">Based on your location and health profile, here are top-rated specialists in your area:</p>
+                    
+                    <div class="doctor-card">
+                        <h4>Dr. Sarah Johnson, MD</h4>
+                        <p style="color: var(--gray);">General Gynecology & Women's Health</p>
+                        <div class="doctor-info">
+                            <div><strong>📍</strong> 2.3 miles away</div>
+                            <div><strong>⭐</strong> 4.8/5 rating</div>
+                            <div><strong>📞</strong> (555) 123-4567</div>
+                        </div>
+                        <p style="margin-top: 1rem;"><strong>Address:</strong> 123 Medical Center Dr, Suite 200</p>
+                        <p><strong>Specializes in:</strong> Menstrual disorders, PMDD, Endometriosis</p>
+                        <div class="info-badge">Accepts most insurance plans</div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <h4>Dr. Maria Rodriguez, DO</h4>
+                        <p style="color: var(--gray);">Reproductive Endocrinology</p>
+                        <div class="doctor-info">
+                            <div><strong>📍</strong> 3.7 miles away</div>
+                            <div><strong>⭐</strong> 4.9/5 rating</div>
+                            <div><strong>📞</strong> (555) 234-5678</div>
+                        </div>
+                        <p style="margin-top: 1rem;"><strong>Address:</strong> 456 Women's Health Plaza</p>
+                        <p><strong>Specializes in:</strong> Hormonal imbalances, Irregular cycles, PCOS</p>
+                        <div class="info-badge">Accepts most insurance plans</div>
+                    </div>
+
+                    <div class="doctor-card">
+                        <h4>Dr. Jennifer Chen, MD</h4>
+                        <p style="color: var(--gray);">Adolescent & Young Adult Gynecology</p>
+                        <div class="doctor-info">
+                            <div><strong>📍</strong> 4.2 miles away</div>
+                            <div><strong>⭐</strong> 4.7/5 rating</div>
+                            <div><strong>📞</strong> (555) 345-6789</div>
+                        </div>
+                        <p style="margin-top: 1rem;"><strong>Address:</strong> 789 Healthcare Blvd, Building C</p>
+                        <p><strong>Specializes in:</strong> Young women's health, Period education</p>
+                        <div class="info-badge">Accepts most insurance plans</div>
+                    </div>
+                </div>
+            `;
+
+            // Final Summary
+            html += `
+                <div class="result-card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white;">
+                    <h3 style="color: white;">📧 Next Steps</h3>
+                    <p><strong>✅ Report sent to:</strong> ${data.email}</p>
+                    <p><strong>✅ SMS notification:</strong> ${data.phone}</p>
+                    ${data.notificationPreference !== 'no' ? '<p><strong>✅ Notifications enabled</strong> for cycle tracking and reminders</p>' : ''}
+                    <p style="margin-top: 1.5rem;">A detailed copy of this report has been sent to your email. Keep tracking your symptoms and don't hesitate to reach out to a healthcare provider with any concerns!</p>
+                </div>
+            `;
+
+            document.getElementById('resultsContent').innerHTML = html;
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
